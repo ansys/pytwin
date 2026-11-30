@@ -686,6 +686,18 @@ class TwinModel(Model):
             for key, item in self._tbroms.items():
                 if item._hasoutmcs:
                     self._update_tbrom_outmcs(item)
+            for key, item in self._tbroms.items():
+                if item.associated_geometry_rom is not None:
+                    geometry_rom = self._tbroms[item.associated_geometry_rom]
+                    coordinates = geometry_rom.field_on_points.point_data[
+                        geometry_rom.field_output_name
+                    ]
+                    if coordinates.shape != (item.field_on_points.n_points, 3):
+                        self._raise_error(
+                            f"Geometry ROM output shape {coordinates.shape} does not match "
+                            f"the expected shape of Physical ROM's geometry ({item.field_on_points.n_points}, 3)."
+                        )
+                    item.field_on_points.points = coordinates
 
     def _update_parameters(self, parameters: dict):
         """Update parameter values with the given dictionary."""
@@ -841,7 +853,18 @@ class TwinModel(Model):
                 # detect if an other tbrom_name has tbrom_name as suffix
                 for other_tbrom_name in tbrom_names:
                     if other_tbrom_name != tbrom_name and other_tbrom_name.endswith(tbrom_name):
-                        self._tbroms[other_tbrom_name]._associated_geometry_rom = tbrom_name
+                        target = self._tbroms[other_tbrom_name]
+                        if tbrom.field_output_dim != 3 or tbrom.nb_points != target.nb_points:
+                            self._raise_error(
+                                f"Geometry ROM output shape ({tbrom.nb_points},{tbrom.field_output_dim}) does not match "
+                                f"the expected shape of Physical ROM's geometry ({target.nb_points}, 3)."
+                                )
+                        if not tbrom._hasoutmcs:
+                            self._raise_error(
+                                f"Geometry ROM '{tbrom_name}' output mode coefficients are not connected."
+                                )
+                        target._associated_geometry_rom = tbrom_name
+                        target._has_point_file = True
 
     def _update_tbrom_outmcs(self, tbrom: TbRom):
         """
