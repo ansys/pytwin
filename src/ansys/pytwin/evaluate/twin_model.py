@@ -755,7 +755,7 @@ class TwinModel(Model):
     def _field_output_port_name(self, mode_idx: int, tbrom: TbRom):
         productVersion = tbrom.product_version
         rom_name = tbrom.name
-        if "SVDTools" or "dynaROM" in productVersion:
+        if "SVDTools" in productVersion or "dynaROM" in productVersion:
             outField = "outField"
             if self.tbrom_count > 1:
                 return outField + "_mode_" + str(mode_idx) + "_" + rom_name
