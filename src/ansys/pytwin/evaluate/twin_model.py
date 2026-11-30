@@ -634,6 +634,8 @@ class TwinModel(Model):
                         self._tbrom_init(tbrom)
                         self._tbroms[tbrom_name] = tbrom
 
+                self._detect_associate_geometry_rom()
+
             # Update TwinModel variables
             self._instantiation_time = time.time()
             self._initialize_inputs_with_start_values()
@@ -832,6 +834,15 @@ class TwinModel(Model):
 
         tbrom._outputfilespath = os.path.join(self.tbrom_directory_path, tbrom.name)
 
+    def _detect_associate_geometry_rom(self):
+        tbrom_names = list(self._tbroms.keys())
+        for tbrom_name, tbrom in self._tbroms.items():
+            if tbrom.geometry_rom:
+                # detect if an other tbrom_name has tbrom_name as suffix
+                for other_tbrom_name in tbrom_names:
+                    if other_tbrom_name != tbrom_name and other_tbrom_name.endswith(tbrom_name):
+                        self._tbroms[other_tbrom_name]._associated_geometry_rom = tbrom_name
+
     def _update_tbrom_outmcs(self, tbrom: TbRom):
         """
         Update tbrom attributes based on Twin's current outputs states
@@ -1014,6 +1025,8 @@ class TwinModel(Model):
                 print("Output field name : {}".format(self.get_field_output_name(tbrom)))
                 print("Output field connected : {}".format(self._tbroms[tbrom]._hasoutmcs))
                 print("Has geometry/points file : {}".format(self._tbroms[tbrom].has_point_file))
+                print("Is geometry ROM : {}".format(self._tbroms[tbrom].geometry_rom))
+                print("Associated geometry ROM : {}".format(self._tbroms[tbrom].associated_geometry_rom))
                 if self._tbroms[tbrom]._hasinfmcs is not None:
                     print("Input fields : ")
                     for key, value in self._tbroms[tbrom]._hasinfmcs.items():

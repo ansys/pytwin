@@ -205,6 +205,11 @@ def _read_settings(filepath):
     else:
         location = "elemental"
 
+    if "pointsCoordinates" in data:
+        geometry_rom = data["pointsCoordinates"]
+    else:
+        geometry_rom = None
+
     tbromns = dict()
 
     # Create list of name selections indexes
@@ -219,7 +224,7 @@ def _read_settings(filepath):
             i = i + 1
         tbromns.update({name: idsListNp})
 
-    return [tbromns, dimensionality, outputname, unit, timegrid, location]
+    return [tbromns, dimensionality, outputname, unit, timegrid, location, geometry_rom]
 
 
 def _read_properties(filepath):
@@ -296,10 +301,11 @@ class TbRom:
         self._paramFieldHist = False
         self._logLevel = None
         self._logMessage = ""
+        self._associated_geometry_rom = None
 
         settingspath = os.path.join(tbrom_path, TbRom.OUT_F_KEY, TbRom.TBROM_SET)
         if os.path.exists(settingspath):
-            [nsidslist, dimensionality, outputname, unit, timegrid, location] = _read_settings(settingspath)
+            [nsidslist, dimensionality, outputname, unit, timegrid, location, geometry_rom] = _read_settings(settingspath)
         else:
             raise ValueError("Settings file {} does not exist.".format(settingspath))
 
@@ -340,6 +346,11 @@ class TbRom:
         self._outunit = unit
         self._outputfilespath = None
         self._outputlocation = location
+        if geometry_rom is not None:
+            self._geometry_rom = geometry_rom
+        else:
+            self._geometry_rom = False
+        
 
         # bug 1168769 (fixed in 2025R2)
         pointpath = os.path.join(tbrom_path, TbRom.OUT_F_KEY, TbRom.TBROM_POINTS)
@@ -855,3 +866,13 @@ class TbRom:
     def timegrid(self):
         """Return the time grid associated to TBROM in case of parametric field history ROM."""
         return self._timegrid
+
+    @property
+    def geometry_rom(self):
+        """Return whether the TBROM is a geometry ROM or not."""
+        return self._geometry_rom
+
+    @property
+    def associated_geometry_rom(self):
+        """Return the associated geometry ROM if available, otherwise None."""
+        return self._associated_geometry_rom
