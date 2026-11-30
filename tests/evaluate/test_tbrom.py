@@ -176,6 +176,12 @@ Twin with 1 dynamic field TBROM
 """
 TEST_TB_ROM_DROM = os.path.join(os.path.dirname(__file__), "data", "twin_field_dyna_rom_cc.twin")
 
+"""
+TEST_TB_ROM_Geometry
+Twin with 1 geometry ROM (1 correct setup and 1 error setup)
+"""
+TEST_TB_ROM_Geometry = os.path.join(os.path.dirname(__file__), "data", "TwinGeomRom.twin")
+TEST_TB_ROM_Geometry_error = os.path.join(os.path.dirname(__file__), "data", "TwinGeomRom_unittest.twin")
 
 def norm_vector_field(field: list):
     """Compute the norm of a vector field."""
@@ -1717,3 +1723,16 @@ class TestTbRom:
         twinmodel = TwinModel(model_filepath=model_filepath)
         romname = twinmodel.tbrom_names[0]
         assert twinmodel._tbroms[romname]._hasoutmcs is True
+
+    def test_tbrom_geometry_rom(self):
+        model_filepath = TEST_TB_ROM_Geometry
+        twinmodel = TwinModel(model_filepath=model_filepath)
+        log_file = get_pytwin_log_file()
+        with open(log_file, "r") as log:
+            log_str = log.readlines()
+        assert "[AssociateGeometryROM] Physical ROM" in "".join(log_str)
+        model_filepath = TEST_TB_ROM_Geometry_error
+        try:
+            twinmodel = TwinModel(model_filepath=model_filepath)
+        except Exception as e:
+            assert "[AssociateGeometryROM] Geometry ROM output shape" in str(e)

@@ -851,15 +851,19 @@ class TwinModel(Model):
                         target = self._tbroms[other_tbrom_name]
                         if tbrom.field_output_dim != 3 or tbrom.nb_points != target.nb_points:
                             self._raise_error(
-                                f"Geometry ROM output shape ({tbrom.nb_points},{tbrom.field_output_dim}) does not match "
+                                f"[AssociateGeometryROM] Geometry ROM output shape ({tbrom.nb_points},{tbrom.field_output_dim}) does not match "
                                 f"the expected shape of Physical ROM's geometry ({target.nb_points}, 3)."
                                 )
                         if not tbrom._hasoutmcs:
                             self._raise_error(
-                                f"Geometry ROM '{tbrom_name}' output mode coefficients are not connected."
+                                f"[AssociateGeometryROM] Geometry ROM '{tbrom_name}' output mode coefficients are not connected."
                                 )
                         target._associated_geometry_rom = tbrom_name
                         target._has_point_file = True
+                        msg = (
+                                f"[AssociateGeometryROM] Physical ROM '{target.name}' is associated with Geometry ROM '{tbrom_name}'."
+                                )
+                        self._log_message(msg, PyTwinLogLevel.PYTWIN_LOG_WARNING)
 
     def _update_tbrom_outmcs(self, tbrom: TbRom):
         """
