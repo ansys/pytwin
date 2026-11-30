@@ -1007,6 +1007,20 @@ class TwinModel(Model):
         """
         return len(self.tbrom_names)
 
+    @property
+    def tbrom_names_physical(self):
+        """
+        List of available physical TBROM names that are associated to a geometrical ROM. If there is no such TBROM in the twin model, an empty list is returned.
+
+        It is the name of TBROM component that was used in the subsheet to compile the TWIN file in Twin Builder.
+        """
+        physical_tbroms = []
+        if self._tbrom_info is not None:
+            for tbrom, info in self._tbrom_info.items():
+                if self._tbroms[tbrom].associated_geometry_rom:
+                    physical_tbroms.append(tbrom)
+        return physical_tbroms
+
     def print_model_info(self, max_var_to_print=np.inf):
         """
         Print all the model information including Twin Runtime version, model name, number of outputs, inputs,
