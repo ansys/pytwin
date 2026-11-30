@@ -692,11 +692,6 @@ class TwinModel(Model):
                     coordinates = geometry_rom.field_on_points.point_data[
                         geometry_rom.field_output_name
                     ]
-                    if coordinates.shape != (item.field_on_points.n_points, 3):
-                        self._raise_error(
-                            f"Geometry ROM output shape {coordinates.shape} does not match "
-                            f"the expected shape of Physical ROM's geometry ({item.field_on_points.n_points}, 3)."
-                        )
                     item.field_on_points.points = coordinates
 
     def _update_parameters(self, parameters: dict):
