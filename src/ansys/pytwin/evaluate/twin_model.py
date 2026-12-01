@@ -698,14 +698,14 @@ class TwinModel(Model):
                                     geometry_rom.field_on_mesh[key]
                                     .cell_data_to_point_data()
                                     .point_data[geometry_rom.field_output_name]
-                                )  # always convert to point_data in order to 
-                                   # update the physical ROM's mesh points correctly
+                                )  # always convert to point_data in order to
+                                # update the physical ROM's mesh points correctly
                                 mesh.points = coordinates
                         else:
                             coordinates = geometry_rom.field_on_mesh.cell_data_to_point_data().point_data[
                                 geometry_rom.field_output_name
-                            ]  # always convert to point_data in order to 
-                               #update the physical ROM's mesh points correctly
+                            ]  # always convert to point_data in order to
+                            # update the physical ROM's mesh points correctly
                             item.field_on_mesh.points = coordinates
 
     def _update_parameters(self, parameters: dict):
@@ -1028,7 +1028,7 @@ class TwinModel(Model):
     @property
     def tbrom_names_physical(self):
         """
-        List of available physical TBROM names that are associated to a geometrical ROM. 
+        List of available physical TBROM names that are associated to a geometrical ROM.
         If there is no such TBROM in the twin model, an empty list is returned.
 
         It is the name of TBROM component that was used in the subsheet to compile the TWIN file in Twin Builder.
