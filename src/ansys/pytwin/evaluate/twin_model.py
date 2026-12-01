@@ -698,12 +698,14 @@ class TwinModel(Model):
                                     geometry_rom.field_on_mesh[key]
                                     .cell_data_to_point_data()
                                     .point_data[geometry_rom.field_output_name]
-                                )  # always convert to point_data in order to update the physical ROM's mesh points correctly
+                                )  # always convert to point_data in order to 
+                                   # update the physical ROM's mesh points correctly
                                 mesh.points = coordinates
                         else:
                             coordinates = geometry_rom.field_on_mesh.cell_data_to_point_data().point_data[
                                 geometry_rom.field_output_name
-                            ]  # always convert to point_data in order to update the physical ROM's mesh points correctly
+                            ]  # always convert to point_data in order to 
+                               #update the physical ROM's mesh points correctly
                             item.field_on_mesh.points = coordinates
 
     def _update_parameters(self, parameters: dict):
@@ -863,16 +865,20 @@ class TwinModel(Model):
                         target = self._tbroms[other_tbrom_name]
                         if tbrom.field_output_dim != 3 or tbrom.nb_points != target.nb_points:
                             self._raise_error(
-                                f"[AssociateGeometryROM] Geometry ROM output shape ({tbrom.nb_points},{tbrom.field_output_dim}) does not match "
-                                f"the expected shape of Physical ROM's geometry ({target.nb_points}, 3)."
+                                f"[AssociateGeometryROM] Geometry ROM output shape 
+                                ({tbrom.nb_points},{tbrom.field_output_dim}) does not match "
+                                f"the expected shape of Physical ROM's geometry 
+                                ({target.nb_points}, 3)."
                             )
                         if not tbrom._hasoutmcs:
                             self._raise_error(
-                                f"[AssociateGeometryROM] Geometry ROM '{tbrom_name}' output mode coefficients are not connected."
+                                f"[AssociateGeometryROM] Geometry ROM '{tbrom_name}' 
+                                output mode coefficients are not connected."
                             )
                         target._associated_geometry_rom = tbrom_name
                         target._has_point_file = True
-                        msg = f"[AssociateGeometryROM] Physical ROM '{target.name}' is associated with Geometry ROM '{tbrom_name}'."
+                        msg = f"[AssociateGeometryROM] Physical ROM '{target.name}' 
+                            is associated with Geometry ROM '{tbrom_name}'."
                         self._log_message(msg, PyTwinLogLevel.PYTWIN_LOG_WARNING)
 
     def _update_tbrom_outmcs(self, tbrom: TbRom):
@@ -1020,7 +1026,8 @@ class TwinModel(Model):
     @property
     def tbrom_names_physical(self):
         """
-        List of available physical TBROM names that are associated to a geometrical ROM. If there is no such TBROM in the twin model, an empty list is returned.
+        List of available physical TBROM names that are associated to a geometrical ROM. 
+        If there is no such TBROM in the twin model, an empty list is returned.
 
         It is the name of TBROM component that was used in the subsheet to compile the TWIN file in Twin Builder.
         """
