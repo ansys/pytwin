@@ -689,21 +689,21 @@ class TwinModel(Model):
             for key, item in self._tbroms.items():
                 if item.associated_geometry_rom is not None:
                     geometry_rom = self._tbroms[item.associated_geometry_rom]
-                    coordinates = geometry_rom.field_on_points.point_data[
-                        geometry_rom.field_output_name
-                    ]
+                    coordinates = geometry_rom.field_on_points.point_data[geometry_rom.field_output_name]
                     item.field_on_points.points = coordinates
                     if item.field_on_mesh:
                         if isinstance(item.field_on_mesh, dict):
                             for key, mesh in item.field_on_mesh.items():
-                                coordinates = geometry_rom.field_on_mesh[key].cell_data_to_point_data().point_data[
-                                    geometry_rom.field_output_name
-                                ] # always convert to point_data in order to update the physical ROM's mesh points correctly
+                                coordinates = (
+                                    geometry_rom.field_on_mesh[key]
+                                    .cell_data_to_point_data()
+                                    .point_data[geometry_rom.field_output_name]
+                                )  # always convert to point_data in order to update the physical ROM's mesh points correctly
                                 mesh.points = coordinates
                         else:
                             coordinates = geometry_rom.field_on_mesh.cell_data_to_point_data().point_data[
-                                                geometry_rom.field_output_name
-                                            ] # always convert to point_data in order to update the physical ROM's mesh points correctly
+                                geometry_rom.field_output_name
+                            ]  # always convert to point_data in order to update the physical ROM's mesh points correctly
                             item.field_on_mesh.points = coordinates
 
     def _update_parameters(self, parameters: dict):
@@ -865,16 +865,14 @@ class TwinModel(Model):
                             self._raise_error(
                                 f"[AssociateGeometryROM] Geometry ROM output shape ({tbrom.nb_points},{tbrom.field_output_dim}) does not match "
                                 f"the expected shape of Physical ROM's geometry ({target.nb_points}, 3)."
-                                )
+                            )
                         if not tbrom._hasoutmcs:
                             self._raise_error(
                                 f"[AssociateGeometryROM] Geometry ROM '{tbrom_name}' output mode coefficients are not connected."
-                                )
+                            )
                         target._associated_geometry_rom = tbrom_name
                         target._has_point_file = True
-                        msg = (
-                                f"[AssociateGeometryROM] Physical ROM '{target.name}' is associated with Geometry ROM '{tbrom_name}'."
-                                )
+                        msg = f"[AssociateGeometryROM] Physical ROM '{target.name}' is associated with Geometry ROM '{tbrom_name}'."
                         self._log_message(msg, PyTwinLogLevel.PYTWIN_LOG_WARNING)
 
     def _update_tbrom_outmcs(self, tbrom: TbRom):
@@ -2203,9 +2201,9 @@ class TwinModel(Model):
                     geo_rom = self._tbroms[rom_name].associated_geometry_rom
                     self._tbroms[geo_rom]._project_on_mesh(
                         target_mesh,
-                        interpolate_flag, 
+                        interpolate_flag,
                         named_selection,
-                        nodal_values=nodal_values, 
+                        nodal_values=nodal_values,
                         sharpness=sharpness,
                         radius=radius,
                         strategy=strategy,
@@ -2214,7 +2212,7 @@ class TwinModel(Model):
                         all_points=all_points,
                     )
                     self._update_tbrom_outmcs(self._tbroms[geo_rom])
-                
+
                 return meshdata
 
         except Exception as e:

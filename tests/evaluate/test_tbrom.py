@@ -183,6 +183,7 @@ Twin with 1 geometry ROM (1 correct setup and 1 error setup)
 TEST_TB_ROM_Geometry = os.path.join(os.path.dirname(__file__), "data", "TwinGeomRom.twin")
 TEST_TB_ROM_Geometry_error = os.path.join(os.path.dirname(__file__), "data", "TwinGeomRom_unittest.twin")
 
+
 def norm_vector_field(field: list):
     """Compute the norm of a vector field."""
     vec = field.reshape((-1, 3))

@@ -305,7 +305,9 @@ class TbRom:
 
         settingspath = os.path.join(tbrom_path, TbRom.OUT_F_KEY, TbRom.TBROM_SET)
         if os.path.exists(settingspath):
-            [nsidslist, dimensionality, outputname, unit, timegrid, location, geometry_rom] = _read_settings(settingspath)
+            [nsidslist, dimensionality, outputname, unit, timegrid, location, geometry_rom] = _read_settings(
+                settingspath
+            )
         else:
             raise ValueError("Settings file {} does not exist.".format(settingspath))
 
@@ -350,7 +352,6 @@ class TbRom:
             self._geometry_rom = geometry_rom
         else:
             self._geometry_rom = False
-        
 
         # bug 1168769 (fixed in 2025R2)
         pointpath = os.path.join(tbrom_path, TbRom.OUT_F_KEY, TbRom.TBROM_POINTS)
