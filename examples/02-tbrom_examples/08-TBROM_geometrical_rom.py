@@ -63,6 +63,15 @@ input updates both the field results and their point-cloud geometry.
 #   :align: center
 
 ###############################################################################
+# .. note::
+#   To be able to use the functionalities to project an output field on a mesh with 
+#   interpolation, both the geometry ROM and the associated physical ROM need to 
+#   have their geometry embedded when exporting the TBROMs to Twin Builder
+# .. image:: /_static/point_generation.png
+#   :width: 200pt
+#   :align: center
+
+###############################################################################
 # Perform required imports
 # ~~~~~~~~~~~~~~~~~~~~~~~~
 # Import PyTwin for evaluation and PyVista for point-cloud visualization.
