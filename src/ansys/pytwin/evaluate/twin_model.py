@@ -693,6 +693,18 @@ class TwinModel(Model):
                         geometry_rom.field_output_name
                     ]
                     item.field_on_points.points = coordinates
+                    if item.field_on_mesh:
+                        if isinstance(item.field_on_mesh, dict):
+                            for key, mesh in item.field_on_mesh.items():
+                                coordinates = geometry_rom.field_on_mesh[key].cell_data_to_point_data().point_data[
+                                    geometry_rom.field_output_name
+                                ] # always convert to point_data in order to update the physical ROM's mesh points correctly
+                                mesh.points = coordinates
+                        else:
+                            coordinates = geometry_rom.field_on_mesh.cell_data_to_point_data().point_data[
+                                                geometry_rom.field_output_name
+                                            ] # always convert to point_data in order to update the physical ROM's mesh points correctly
+                            item.field_on_mesh.points = coordinates
 
     def _update_parameters(self, parameters: dict):
         """Update parameter values with the given dictionary."""
@@ -2187,6 +2199,22 @@ class TwinModel(Model):
                     all_points=all_points,
                 )
                 self._update_tbrom_outmcs(self._tbroms[rom_name])
+                if self._tbroms[rom_name].associated_geometry_rom is not None:
+                    geo_rom = self._tbroms[rom_name].associated_geometry_rom
+                    self._tbroms[geo_rom]._project_on_mesh(
+                        target_mesh,
+                        interpolate_flag, 
+                        named_selection,
+                        nodal_values=nodal_values, 
+                        sharpness=sharpness,
+                        radius=radius,
+                        strategy=strategy,
+                        null_value=null_value,
+                        n_points=n_points,
+                        all_points=all_points,
+                    )
+                    self._update_tbrom_outmcs(self._tbroms[geo_rom])
+                
                 return meshdata
 
         except Exception as e:
