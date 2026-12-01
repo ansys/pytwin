@@ -86,8 +86,7 @@ import pyvista as pv
 # Place the exported ``TwinGeomRom.twin`` file in the working directory, or
 # replace ``twin_file`` with its local filepath.
 
-#twin_file = download_file("TwinGeomRom.twin", "twin_files", force_download=True)
-twin_file = r'C:\Users\cpetre\OneDrive - Synopsys, Inc\Desktop\Work\Twin\2026\Release\Planning\PyTwin\support_geom_rom\TwinGeomRom.twin'
+twin_file = download_file("TwinGeomRom.twin", "twin_files", force_download=True)
 
 ###############################################################################
 # Evaluate and visualize the default geometry
