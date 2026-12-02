@@ -533,21 +533,21 @@ tests = ["ansys-api-platform-instancemanagement (==1.0.0)", "grpcio-health-check
 
 [[package]]
 name = "ansys-sphinx-theme"
-version = "1.9.0"
+version = "1.12.1"
 description = "A theme devised by ANSYS, Inc. for Sphinx documentation."
 optional = false
-python-versions = "<4,>=3.10"
+python-versions = "<4,>=3.12"
 groups = ["doc"]
 files = [
-    {file = "ansys_sphinx_theme-1.9.0-py3-none-any.whl", hash = "sha256:eb483928d86b1906aa4bfd9db225f1f67eb50ebbf7e9d7b9c652c87efe0ea038"},
-    {file = "ansys_sphinx_theme-1.9.0.tar.gz", hash = "sha256:23a6d2f22f318a0ecc4954e8c017a5a6fccfcfa32d4e4446a9355f7516086cf9"},
+    {file = "ansys_sphinx_theme-1.12.1-py3-none-any.whl", hash = "sha256:a355cc7cdb8253411eb8ceeed642bd483b48e82fc4672a36758edf3e38c87b4b"},
+    {file = "ansys_sphinx_theme-1.12.1.tar.gz", hash = "sha256:33180f5f8e6b1cafcd4e0fc67fe4522ce1f17e5ad49c1eac7d93ec7788fe00c7"},
 ]
 
 [package.dependencies]
 importlib-metadata = ">=4.0"
 Jinja2 = ">=3.1.2"
 pdf2image = ">=1.17.0"
-pydata-sphinx-theme = ">=0.15.4,<0.19"
+pydata-sphinx-theme = ">=0.15.4,<0.24"
 PyYAML = ">=6.0"
 Sphinx = ">=6.1.0"
 
@@ -5893,4 +5893,4 @@ graphics = ["pyvista"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.15"
-content-hash = "183a264dc2a0c7fca12863ddb1286e7e290ea91f2d76860889126bbca0f99028"
+content-hash = "1464279f85c805a4df6f1af5889ae8cf835c4dc94446527370e7dca37e3c36e9"
