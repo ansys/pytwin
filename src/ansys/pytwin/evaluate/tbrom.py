@@ -205,10 +205,8 @@ def _read_settings(filepath):
     else:
         location = "elemental"
 
-    if "pointsCoordinates" in data:
-        geometry_rom = data["pointsCoordinates"]
-    else:
-        geometry_rom = None
+    # settings.json stores this flag as a string ("true"/"false"), which must not be used as a bool as is
+    geometry_rom = str(data.get("pointsCoordinates", False)).strip().lower() == "true"
 
     tbromns = dict()
 
@@ -348,10 +346,7 @@ class TbRom:
         self._outunit = unit
         self._outputfilespath = None
         self._outputlocation = location
-        if geometry_rom is not None:
-            self._geometry_rom = geometry_rom
-        else:
-            self._geometry_rom = False
+        self._geometry_rom = geometry_rom
 
         # bug 1168769 (fixed in 2025R2)
         pointpath = os.path.join(tbrom_path, TbRom.OUT_F_KEY, TbRom.TBROM_POINTS)

@@ -1732,6 +1732,9 @@ class TestTbRom:
         with open(log_file, "r") as log:
             log_str = log.readlines()
         assert "[AssociateGeometryROM] Physical ROM" in "".join(log_str)
+        # pointsCoordinates is stored as a string in settings.json: "false" must not be considered as a geometry ROM
+        assert twinmodel._tbroms["geoRom1"].geometry_rom is True
+        assert twinmodel._tbroms["physicalROM1_geoRom1"].geometry_rom is False
         model_filepath = TEST_TB_ROM_Geometry_error
         try:
             twinmodel = TwinModel(model_filepath=model_filepath)
