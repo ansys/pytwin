@@ -4223,14 +4223,14 @@ vtk = ["vtk"]
 
 [[package]]
 name = "pyvistaqt"
-version = "0.14.0"
+version = "0.14.1"
 description = "pyvista qt plotter"
 optional = false
 python-versions = ">=3.10"
 groups = ["doc"]
 files = [
-    {file = "pyvistaqt-0.14.0-py3-none-any.whl", hash = "sha256:1999858816e9540c71fb3f71d4a832ede0032cac1f2043f218df9ccb9ed42ed8"},
-    {file = "pyvistaqt-0.14.0.tar.gz", hash = "sha256:69f04257f484d43070ac3902d09d8bea78a22fda9adcbc5447a5152bb537ee16"},
+    {file = "pyvistaqt-0.14.1-py3-none-any.whl", hash = "sha256:141b9b17f419dd9bbf49863b0290d0e26f46b028eb1e8c8cfc449a10d0c1b1a0"},
+    {file = "pyvistaqt-0.14.1.tar.gz", hash = "sha256:704377a48aa2736a5bbd1572aafd31f9af72aff2f45e5dcc07167a07ab81bca9"},
 ]
 
 [package.dependencies]
