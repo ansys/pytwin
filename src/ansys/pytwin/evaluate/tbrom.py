@@ -463,6 +463,7 @@ class TbRom:
         null_value: float = 0.0,
         n_points: int = None,
         all_points: bool = False,
+        source_points: np.ndarray = None,
     ):
         """
         Project the field ROM SVD basis onto a targeted mesh.
@@ -494,6 +495,9 @@ class TbRom:
             When ``strategy='mask_points'``, when this value is ``True`` only cells where all points are valid are kept.
             When ``False`` cells are kept if any of their points are valid and invalid points are given the
             ``null_value``.
+        source_points: numpy.ndarray, optional
+            Points on which the SVD basis is defined, to use instead of the TBROM points for the interpolation. This is
+            required for a geometry ROM, which has no points of its own.
 
         Raises
         ------
@@ -530,6 +534,8 @@ class TbRom:
             if _HAS_TQDM:
                 progress_bar = True
             pointsdata = self._pointsdata.copy()
+            if source_points is not None:
+                pointsdata.points = source_points
             for i in range(0, nbmc):
                 pointsdata[str(i)] = self._outbasis[i]
             if named_selection is not None:

@@ -267,7 +267,10 @@ class TwinModel(Model):
     def _check_tbrom_points_file(self, rom_name: str):
         """
         Check if the points file is available for the given ROM. Raise a ``TwinModelError`` message if not.
+        A ROM associated to a geometry ROM does not need any points file, since its points come from the geometry ROM.
         """
+        if self._tbroms[rom_name].associated_geometry_rom is not None:
+            return None
         filepath = os.path.join(self._tbrom_resource_directory(rom_name), "binaryOutputField", "points.bin")
         if not os.path.exists(filepath):
             msg = self._error_msg_for_geometry_file_not_found(rom_name, filepath)
@@ -1539,6 +1542,11 @@ class TwinModel(Model):
             msg = self._error_msg_for_rom_name(rom_name)
             self._raise_error(msg)
 
+        if self._tbroms[rom_name].associated_geometry_rom is not None:
+            msg = f"[GeometryFile]ROM {rom_name} has no geometry file, its points are provided by the associated "
+            msg += f"geometry ROM {self._tbroms[rom_name].associated_geometry_rom}. Use generate_points() instead."
+            self._raise_error(msg)
+
         filepath = self._check_tbrom_points_file(rom_name)
         return filepath
 
@@ -2219,6 +2227,7 @@ class TwinModel(Model):
                         null_value=null_value,
                         n_points=n_points,
                         all_points=all_points,
+                        source_points=np.array(self._tbroms[rom_name].field_on_points.points),
                     )
                     self._update_tbrom_outmcs(self._tbroms[geo_rom])
 

@@ -24,6 +24,7 @@ import os
 
 import numpy as np
 import pandas as pd
+import pytest
 from pytwin import (
     TwinModel,
     TwinModelError,
@@ -1740,3 +1741,20 @@ class TestTbRom:
             twinmodel = TwinModel(model_filepath=model_filepath)
         except Exception as e:
             assert "[AssociateGeometryROM] Geometry ROM output shape" in str(e)
+
+    def test_tbrom_geometry_rom_projection_without_points_file(self):
+        # The physical ROM has no points file: its points come from the geometry ROM
+        twinmodel = TwinModel(model_filepath=TEST_TB_ROM_Geometry)
+        romname = "physicalROM1_geoRom1"
+        twinmodel.initialize_evaluation()
+        points = np.array(twinmodel.generate_points(romname, on_disk=False))
+        with pytest.raises(TwinModelError, match="has no geometry file"):
+            twinmodel.get_geometry_filepath(romname)
+
+        # Interpolation is forced because the target mesh is smaller than the point cloud
+        target_mesh = pv.PolyData(points[::3])
+        mesh = twinmodel.project_tbrom_on_mesh(romname, target_mesh, interpolate=True, nodal_values=True, radius=1e-3)
+        twinmodel.evaluate_step_by_step(0.1, inputs={"inlet_radius_offset": 0.0035})
+        current_points = np.array(twinmodel.get_tbrom_output_field(romname).points)
+        assert np.abs(current_points - points).max() > 1e-3
+        assert np.allclose(mesh.points, current_points[::3])
