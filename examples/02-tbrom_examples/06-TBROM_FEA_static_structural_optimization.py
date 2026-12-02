@@ -234,7 +234,8 @@ def example_optimize(input_force):
     return np.sqrt((max_stress_val - stress_target) ** 2)
 
 
-bounds = [(1, 920)]
+# Keep the optimizer inside the force range used to evaluate the model above
+bounds = [(applied_force_min, applied_force_max)]
 mymin = minimize(example_optimize, 100, bounds=bounds)
 print(f"Found solution : applied force = {mymin['x']}")
 input_name = list(twin_model.inputs.keys())[0]
