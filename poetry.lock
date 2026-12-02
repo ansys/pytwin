@@ -5815,4 +5815,4 @@ graphics = ["pyvista"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.15"
-content-hash = "1464279f85c805a4df6f1af5889ae8cf835c4dc94446527370e7dca37e3c36e9"
+content-hash = "4cd38ed3d003c92a17ada2bf407ab0f8efb2548e2e380aaa1db13e6361821ea8"
