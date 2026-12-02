@@ -1432,7 +1432,7 @@ class TestTbRom:
 
     def test_tbrom_tensor_field(self):
         model_filepath = TEST_TB_ROM_TENSOR
-        [nsidslist, dimensionality, outputname, unit, timegrid, location] = tbrom._read_settings(
+        [nsidslist, dimensionality, outputname, unit, timegrid, location, geometry_rom] = tbrom._read_settings(
             model_filepath
         )  # instantiation should be fine without points
         assert int(dimensionality[0]) is 6
