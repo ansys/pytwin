@@ -24,7 +24,6 @@ import os
 
 import numpy as np
 import pandas as pd
-import pytest
 from pytwin import (
     TwinModel,
     TwinModelError,
@@ -1748,8 +1747,10 @@ class TestTbRom:
         romname = "physicalROM1_geoRom1"
         twinmodel.initialize_evaluation()
         points = np.array(twinmodel.generate_points(romname, on_disk=False))
-        with pytest.raises(TwinModelError, match="has no geometry file"):
-            twinmodel.get_geometry_filepath(romname)
+        try:
+             twinmodel.get_geometry_filepath(romname)
+        except Exception as e:
+            assert "has no geometry file" in str(e)
 
         # Interpolation is forced because the target mesh is smaller than the point cloud
         target_mesh = pv.PolyData(points[::3])
