@@ -24,6 +24,7 @@ import os
 
 import numpy as np
 import pandas as pd
+import pytest
 from pytwin import (
     TwinModel,
     TwinModelError,
@@ -175,6 +176,13 @@ TEST_TB_ROM_DROM
 Twin with 1 dynamic field TBROM
 """
 TEST_TB_ROM_DROM = os.path.join(os.path.dirname(__file__), "data", "twin_field_dyna_rom_cc.twin")
+
+"""
+TEST_TB_ROM_Geometry
+Twin with 1 geometry ROM (1 correct setup and 1 error setup)
+"""
+TEST_TB_ROM_Geometry = os.path.join(os.path.dirname(__file__), "data", "TwinGeomRom.twin")
+TEST_TB_ROM_Geometry_error = os.path.join(os.path.dirname(__file__), "data", "TwinGeomRom_unittest.twin")
 
 
 def norm_vector_field(field: list):
@@ -1425,7 +1433,7 @@ class TestTbRom:
 
     def test_tbrom_tensor_field(self):
         model_filepath = TEST_TB_ROM_TENSOR
-        [nsidslist, dimensionality, outputname, unit, timegrid, location] = tbrom._read_settings(
+        [nsidslist, dimensionality, outputname, unit, timegrid, location, geometry_rom] = tbrom._read_settings(
             model_filepath
         )  # instantiation should be fine without points
         assert int(dimensionality[0]) is 6
@@ -1717,3 +1725,36 @@ class TestTbRom:
         twinmodel = TwinModel(model_filepath=model_filepath)
         romname = twinmodel.tbrom_names[0]
         assert twinmodel._tbroms[romname]._hasoutmcs is True
+
+    def test_tbrom_geometry_rom(self):
+        model_filepath = TEST_TB_ROM_Geometry
+        twinmodel = TwinModel(model_filepath=model_filepath)
+        log_file = get_pytwin_log_file()
+        with open(log_file, "r") as log:
+            log_str = log.readlines()
+        assert "[AssociateGeometryROM] Physical ROM" in "".join(log_str)
+        # pointsCoordinates is stored as a string in settings.json: "false" must not be considered as a geometry ROM
+        assert twinmodel._tbroms["geoRom1"].geometry_rom is True
+        assert twinmodel._tbroms["physicalROM1_geoRom1"].geometry_rom is False
+        model_filepath = TEST_TB_ROM_Geometry_error
+        try:
+            twinmodel = TwinModel(model_filepath=model_filepath)
+        except Exception as e:
+            assert "[AssociateGeometryROM] Geometry ROM output shape" in str(e)
+
+    def test_tbrom_geometry_rom_projection_without_points_file(self):
+        # The physical ROM has no points file: its points come from the geometry ROM
+        twinmodel = TwinModel(model_filepath=TEST_TB_ROM_Geometry)
+        romname = "physicalROM1_geoRom1"
+        twinmodel.initialize_evaluation()
+        points = np.array(twinmodel.generate_points(romname, on_disk=False))
+        with pytest.raises(TwinModelError, match="has no geometry file"):
+            twinmodel.get_geometry_filepath(romname)
+
+        # Interpolation is forced because the target mesh is smaller than the point cloud
+        target_mesh = pv.PolyData(points[::3])
+        mesh = twinmodel.project_tbrom_on_mesh(romname, target_mesh, interpolate=True, nodal_values=True, radius=1e-3)
+        twinmodel.evaluate_step_by_step(0.1, inputs={"inlet_radius_offset": 0.0035})
+        current_points = np.array(twinmodel.get_tbrom_output_field(romname).points)
+        assert np.abs(current_points - points).max() > 1e-3
+        assert np.allclose(mesh.points, current_points[::3])
