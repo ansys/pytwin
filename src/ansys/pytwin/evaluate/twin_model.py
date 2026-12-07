@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 from pytwin.evaluate.model import Model
 from pytwin.evaluate.saved_state_registry import SavedState, SavedStateRegistry
-from pytwin.evaluate.tbrom import TbRom, read_snapshot_size
+from pytwin.evaluate.tbrom import TbRom, read_binary, read_snapshot_size
 from pytwin.settings import PyTwinLogLevel, get_pytwin_log_level, pytwin_logging_is_enabled
 from pytwin.twin_runtime.log_level import LogLevel
 from pytwin.twin_runtime.twin_runtime_core import TwinRuntime
@@ -264,10 +264,13 @@ class TwinModel(Model):
                 raise self._raise_error(msg)
         return True
 
-    def _check_tbrom_points_file(self, rom_name: str):
+    def _check_tbrom_points_file(self, rom_name: str, require_file: bool = False):
         """
         Check if the points file is available for the given ROM. Raise a ``TwinModelError`` message if not.
+        A ROM associated to a geometry ROM does not need a points file unless ``require_file`` is True.
         """
+        if not require_file and self._tbroms[rom_name].associated_geometry_rom is not None:
+            return None
         filepath = os.path.join(self._tbrom_resource_directory(rom_name), "binaryOutputField", "points.bin")
         if not os.path.exists(filepath):
             msg = self._error_msg_for_geometry_file_not_found(rom_name, filepath)
@@ -634,6 +637,8 @@ class TwinModel(Model):
                         self._tbrom_init(tbrom)
                         self._tbroms[tbrom_name] = tbrom
 
+                self._detect_associate_geometry_rom()
+
             # Update TwinModel variables
             self._instantiation_time = time.time()
             self._initialize_inputs_with_start_values()
@@ -684,6 +689,27 @@ class TwinModel(Model):
             for key, item in self._tbroms.items():
                 if item._hasoutmcs:
                     self._update_tbrom_outmcs(item)
+            for key, item in self._tbroms.items():
+                if item.associated_geometry_rom is not None:
+                    geometry_rom = self._tbroms[item.associated_geometry_rom]
+                    coordinates = geometry_rom.field_on_points.point_data[geometry_rom.field_output_name]
+                    item.field_on_points.points = coordinates
+                    if item.field_on_mesh:
+                        if isinstance(item.field_on_mesh, dict):
+                            for key, mesh in item.field_on_mesh.items():
+                                coordinates = (
+                                    geometry_rom.field_on_mesh[key]
+                                    .cell_data_to_point_data()
+                                    .point_data[geometry_rom.field_output_name]
+                                )  # always convert to point_data in order to
+                                # update the physical ROM's mesh points correctly
+                                mesh.points = coordinates
+                        else:
+                            coordinates = geometry_rom.field_on_mesh.cell_data_to_point_data().point_data[
+                                geometry_rom.field_output_name
+                            ]  # always convert to point_data in order to
+                            # update the physical ROM's mesh points correctly
+                            item.field_on_mesh.points = coordinates
 
     def _update_parameters(self, parameters: dict):
         """Update parameter values with the given dictionary."""
@@ -753,7 +779,7 @@ class TwinModel(Model):
     def _field_output_port_name(self, mode_idx: int, tbrom: TbRom):
         productVersion = tbrom.product_version
         rom_name = tbrom.name
-        if "SVDTools" or "dynaROM" in productVersion:
+        if "SVDTools" in productVersion or "dynaROM" in productVersion:
             outField = "outField"
             if self.tbrom_count > 1:
                 return outField + "_mode_" + str(mode_idx) + "_" + rom_name
@@ -831,6 +857,34 @@ class TwinModel(Model):
             tbrom._hasoutmcs = True
 
         tbrom._outputfilespath = os.path.join(self.tbrom_directory_path, tbrom.name)
+
+    def _detect_associate_geometry_rom(self):
+        tbrom_names = list(self._tbroms.keys())
+        for tbrom_name, tbrom in self._tbroms.items():
+            if tbrom.geometry_rom:
+                # detect if an other tbrom_name has tbrom_name as suffix
+                for other_tbrom_name in tbrom_names:
+                    if other_tbrom_name != tbrom_name and other_tbrom_name.endswith(tbrom_name):
+                        target = self._tbroms[other_tbrom_name]
+                        if tbrom.field_output_dim != 3 or tbrom.nb_points != target.nb_points:
+                            self._raise_error(
+                                f"[AssociateGeometryROM] Geometry ROM output shape "
+                                f"({tbrom.nb_points},{tbrom.field_output_dim}) does not match "
+                                f"the expected shape of Physical ROM's geometry "
+                                f"({target.nb_points}, 3)."
+                            )
+                        if not tbrom._hasoutmcs:
+                            self._raise_error(
+                                f"[AssociateGeometryROM] Geometry ROM '{tbrom_name}' "
+                                "output mode coefficients are not connected."
+                            )
+                        target._associated_geometry_rom = tbrom_name
+                        target._has_point_file = True
+                        msg = (
+                            f"[AssociateGeometryROM] Physical ROM '{target.name}' "
+                            f"is associated with Geometry ROM '{tbrom_name}'."
+                        )
+                        self._log_message(msg, PyTwinLogLevel.PYTWIN_LOG_INFO)
 
     def _update_tbrom_outmcs(self, tbrom: TbRom):
         """
@@ -974,6 +1028,21 @@ class TwinModel(Model):
         """
         return len(self.tbrom_names)
 
+    @property
+    def tbrom_names_physical(self):
+        """
+        List of available physical TBROM names that are associated to a geometrical ROM.
+        If there is no such TBROM in the twin model, an empty list is returned.
+
+        It is the name of TBROM component that was used in the subsheet to compile the TWIN file in Twin Builder.
+        """
+        physical_tbroms = []
+        if self._tbrom_info is not None:
+            for tbrom, info in self._tbrom_info.items():
+                if self._tbroms[tbrom].associated_geometry_rom:
+                    physical_tbroms.append(tbrom)
+        return physical_tbroms
+
     def print_model_info(self, max_var_to_print=np.inf):
         """
         Print all the model information including Twin Runtime version, model name, number of outputs, inputs,
@@ -1014,6 +1083,8 @@ class TwinModel(Model):
                 print("Output field name : {}".format(self.get_field_output_name(tbrom)))
                 print("Output field connected : {}".format(self._tbroms[tbrom]._hasoutmcs))
                 print("Has geometry/points file : {}".format(self._tbroms[tbrom].has_point_file))
+                print("Is geometry ROM : {}".format(self._tbroms[tbrom].geometry_rom))
+                print("Associated geometry ROM : {}".format(self._tbroms[tbrom].associated_geometry_rom))
                 if self._tbroms[tbrom]._hasinfmcs is not None:
                     print("Input fields : ")
                     for key, value in self._tbroms[tbrom]._hasinfmcs.items():
@@ -1469,6 +1540,11 @@ class TwinModel(Model):
 
         if rom_name not in self.tbrom_names:
             msg = self._error_msg_for_rom_name(rom_name)
+            self._raise_error(msg)
+
+        if self._tbroms[rom_name].associated_geometry_rom is not None:
+            msg = f"[GeometryFile]ROM {rom_name} has no geometry file, its points are provided by the associated "
+            msg += f"geometry ROM {self._tbroms[rom_name].associated_geometry_rom}. Use generate_points() instead."
             self._raise_error(msg)
 
         filepath = self._check_tbrom_points_file(rom_name)
@@ -2031,6 +2107,10 @@ class TwinModel(Model):
         Project the field ROM data onto a targeted mesh, using the current states of the TwinModel. The returned PyVista
         DataSet object is automatically updated whenever the TwinModel is evaluated.
 
+        For a physical ROM associated with a geometry ROM, interpolated projection requires the geometry ROM's
+        embedded ``points.bin`` to contain the reference coordinates corresponding to the target mesh, in the same
+        order and units as the ROM output points.
+
         Parameters
         ----------
         rom_name : str
@@ -2083,7 +2163,7 @@ class TwinModel(Model):
             If TBROM hasn't its mode coefficients outputs connected to the twin's outputs
             If target_mesh is not a valid grid dataset
             If name_selection is not included in the TBROM's list of Named Selections
-            If interpolate is True and no points file is available with the TBROM
+            If interpolation is used and no points file is available with the TBROM (or its associated geometry ROM)
             If strategy is ``'mask_points'`` and all points are removed.
 
         TwinModelWarning:
@@ -2123,8 +2203,18 @@ class TwinModel(Model):
                     interpolate_flag = True
                 else:
                     interpolate_flag = interpolate
+                geo_rom = self._tbroms[rom_name].associated_geometry_rom
+                source_points = None
                 if interpolate_flag:
-                    self._check_tbrom_points_file(rom_name)
+                    if geo_rom is None:
+                        self._check_tbrom_points_file(rom_name)
+                    else:
+                        points_file = self._check_tbrom_points_file(geo_rom, require_file=True)
+                        source_points = read_binary(points_file).reshape(-1, 3)
+                        if len(source_points) != self._tbroms[rom_name].nb_points:
+                            raise ValueError(
+                                f"Reference points in {points_file} do not match the point count of ROM {rom_name}."
+                            )
                 meshdata = self._tbroms[rom_name]._project_on_mesh(
                     target_mesh,
                     interpolate_flag,
@@ -2136,8 +2226,28 @@ class TwinModel(Model):
                     null_value=null_value,
                     n_points=n_points,
                     all_points=all_points,
+                    source_points=source_points,
                 )
                 self._update_tbrom_outmcs(self._tbroms[rom_name])
+                if geo_rom is not None:
+                    geometry_mesh = self._tbroms[geo_rom]._project_on_mesh(
+                        target_mesh,
+                        interpolate_flag,
+                        named_selection,
+                        nodal_values=nodal_values,
+                        sharpness=sharpness,
+                        radius=radius,
+                        strategy=strategy,
+                        null_value=null_value,
+                        n_points=n_points,
+                        all_points=all_points,
+                        source_points=source_points,
+                    )
+                    self._update_tbrom_outmcs(self._tbroms[geo_rom])
+                    meshdata.points = geometry_mesh.cell_data_to_point_data().point_data[
+                        self._tbroms[geo_rom].field_output_name
+                    ]
+
                 return meshdata
 
         except Exception as e:
