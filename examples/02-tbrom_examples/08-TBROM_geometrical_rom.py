@@ -64,14 +64,15 @@ input updates both the field results and their point-cloud geometry.
 
 ###############################################################################
 # .. note::
-#   The geometry does not need to be embedded when exporting the TBROMs from Twin Builder.
 #   The point coordinates of the physical ROM are provided by the associated geometry ROM,
-#   so no ``points.bin`` file is required. This applies to the point cloud returned by
-#   :func:`TwinModel.get_tbrom_output_field() <pytwin.TwinModel.get_tbrom_output_field>`, to
-#   :func:`TwinModel.generate_points() <pytwin.TwinModel.generate_points>`, and to
+#   so no ``points.bin`` file is required for the point cloud returned by
+#   :func:`TwinModel.get_tbrom_output_field() <pytwin.TwinModel.get_tbrom_output_field>`,
+#   for :func:`TwinModel.generate_points() <pytwin.TwinModel.generate_points>`, or for
 #   :func:`TwinModel.project_tbrom_on_mesh() <pytwin.TwinModel.project_tbrom_on_mesh>`
-#   (with or without interpolation). The projected mesh is updated with the geometry at each
-#   evaluation.
+#   without interpolation. For interpolated projection, embed the geometry ROM's
+#   ``points.bin`` when exporting it. These points must represent the reference geometry
+#   of the target mesh, with the same ordering and units as the ROM output points.
+#   The projected mesh is updated with the geometry at each evaluation.
 #
 #   The geometry ROM itself is not meant to be used directly: these methods, applied to it,
 #   still require its geometry to be embedded.
