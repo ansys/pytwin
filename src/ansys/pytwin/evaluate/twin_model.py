@@ -884,7 +884,7 @@ class TwinModel(Model):
                             f"[AssociateGeometryROM] Physical ROM '{target.name}' "
                             f"is associated with Geometry ROM '{tbrom_name}'."
                         )
-                        self._log_message(msg, PyTwinLogLevel.PYTWIN_LOG_WARNING)
+                        self._log_message(msg, PyTwinLogLevel.PYTWIN_LOG_INFO)
 
     def _update_tbrom_outmcs(self, tbrom: TbRom):
         """
