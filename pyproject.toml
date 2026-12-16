@@ -1,95 +1,194 @@
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
-[tool.poetry]
+[project]
 name = "pytwin"
 version = "0.14.dev0"
-description = "A python wrapper for Ansys Digital Twin components"
+description = "Python wrapper for Ansys Digital Twin components"
 license = "MIT"
-authors = ["ANSYS, Inc. <pyansys.core@ansys.com>"]
-maintainers = ["ANSYS, Inc. <pyansys.core@ansys.com>"]
+license-files = ["LICENSE"]
+authors = [{ name = "Synopsys, Inc. and ANSYS, Inc.", email = "pyansys-core@synopsys.com" }]
+maintainers = [{ name = "Synopsys, Inc. and ANSYS, Inc.", email = "pyansys-core@synopsys.com" }]
 readme = "README.rst"
-repository = "https://github.com/ansys/pytwin"
-documentation = "https://twin.docs.pyansys.com/"
+requires-python = ">=3.12,<3.15"
 classifiers = [
     "Development Status :: 4 - Beta",
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Manufacturing",
     "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Libraries",
 ]
-packages = [
-    { include = "pytwin", from = "src/ansys" },
+dependencies = [
+    "numpy>=1.17,<2.6; python_version < '3.14'",
+    "numpy>=2.3.0; python_version >= '3.14'",
+    "pandas>=1.3.2",
+    "tqdm>=4.45.0",
+    "pywin32>=304; platform_system == 'Windows'",
 ]
 
-[tool.poetry.dependencies]
-python = ">=3.12,<3.15"
-numpy = [{version = ">=1.17,<2.6", python = "<3.14"}, {version = ">=2.3.0",     python = ">=3.14"}]
-pandas = ">=1.3.2"
-tqdm = ">=4.45.0"
-pywin32 = { version = ">=304", markers = "platform_system == 'Windows'" }
+[project.optional-dependencies]
+graphics = ["pyvista>=0.38.6"]
 
-# Optional dependencies which are included in the 'extras' section.
-pyvista = { version = ">=0.38.6", optional = true }
+[dependency-groups]
+tests = [
+    "pytest>=7.3.1",
+    "pytest-cov>=4.0.0",
+    "pytest-forked>=1.6",
+]
+doc = [
+    "ansys-fluent-core>=0.30,<0.45",
+    "ansys-dpf-core>=0.13,<0.17",
+    "ansys-fluent-visualization>=0.29",
+    "ansys-mapdl-core[graphics]>=0.68.5,<0.75.0",
+    "ansys-sphinx-theme>=1.0.0,<1.13",
+    "ipywidgets==8.1.9", # 8.1.8 causes documentation installation issues (PR #392)
+    "jupyterlab-widgets==3.0.17",
+    "jupyter-sphinx>=0.5.3,<0.6.0",
+    "matplotlib>=3.7.1,<4.0.0",
+    "numpydoc>=1.6.0",
+    "Sphinx>=7.0.1,<9.0.0",
+    "sphinx-autodoc-typehints>=1.25.2,<4.0.0",
+    "sphinx-copybutton>=0.5.0,<0.6.0",
+    "sphinx-gallery>=0.17,<0.23",
+    "sphinx-notfound-page>=1.0.0,<2.0.0",
+    "sphinxemoji>=0.2,<0.4",
+    "pyaedt>=0.15,<1.11",
+    "protobuf>=5.26.0",
+    "pyvistaqt>=0.11.4,<0.15.0",
+    "pyside6>=6.11.0,<7.0.0",
+]
+quality = [
+        "pre-commit",
+        "ruff",
+]
 
-[tool.poetry.extras]
-graphics = ["pyvista"]
+[project.urls]
+Bugs = "https://github.com/ansys/pytwin/issues"
+Documentation = "https://twin.docs.pyansys.com/"
+Source = "https://github.com/ansys/pytwin"
+Discussions = "https://github.com/ansys/pytwin/discussions"
+Releases = "https://github.com/ansys/pytwin/releases"
+Changelog = "https://github.com/ansys/pytwin/blob/main/CHANGELOG.md"
 
-[tool.poetry.group.graphics]
-optional = true
+[tool.hatch.build.targets.wheel]
+packages = ["src/ansys/pytwin"]
 
-[tool.poetry.group.graphics.dependencies]
-pyvista = ">=0.38.6"
+[tool.hatch.build.targets.sdist]
+include = ["/src/ansys/pytwin", "/AUTHORS", "/LICENSE", "/README.rst", "/pyproject.toml"]
 
-[tool.poetry.group.tests]
-optional = true
+[tool.uv]
+default-groups = []
+exclude-newer = "1 week"
 
-[tool.poetry.group.tests.dependencies]
-pytest = ">=7.3.1"
-pytest-cov = ">=4.0.0"
-pytest-forked = ">=1.6"
+[tool.uv.exclude-newer-package]
+ansys-api-edb = false
+ansys-api-fluent = false
+ansys-api-mapdl = false
+ansys-api-platform-instancemanagement = false
+ansys-api-tools-filetransfer = false
+ansys-dpf-core = false
+ansys-edb-core = false
+ansys-fluent-core = false
+ansys-fluent-visualization = false
+ansys-mapdl-core = false
+ansys-mapdl-reader = false
+ansys-math-core = false
+ansys-platform-instancemanagement = false
+ansys-sphinx-theme = false
+ansys-tools-common = false
+ansys-tools-filetransfer = false
+ansys-tools-visualization-interface = false
+ansys-units = false
+ansys-pythonnet = false
+pyaedt = false
+pyedb = false
 
-[tool.poetry.group.doc]
-optional = true
-
-[tool.poetry.group.doc.dependencies]
-ansys-fluent-core = ">=0.30,<0.45"
-ansys-dpf-core = ">=0.13,<0.17"
-ansys-fluent-visualization = ">=0.29"
-ansys-mapdl-core = {version = ">=0.68.5,<0.75.0", extras = ["graphics"]}
-ansys-sphinx-theme = ">=1.0.0,<1.13"
-ipywidgets = "8.1.9" # pin the version to solve doc building workflow issue as 8.1.8 leads to installation issue (PR #392)
-jupyterlab-widgets = "3.0.17" # same
-jupyter_sphinx = "^0.5.3"
-matplotlib = "^3.7.1"
-numpydoc = ">=1.6.0"
-Sphinx = ">=7.0.1,<9.0.0"
-sphinx-autodoc-typehints = ">=1.25.2,<4.0.0"
-sphinx-copybutton = "^0.5.0"
-sphinx-gallery = ">=0.17,<0.23"
-sphinx-notfound-page = "^1.0.0"
-sphinxemoji = ">=0.2,<0.4"
-pyaedt = ">=0.15,<1.11"
-protobuf = ">=5.26.0"
-pyvistaqt = {version = ">=0.11.4,<0.15.0", extras = ["graphics"]}
-pyside6 = {version = "^6.11.0", extras = ["graphics"]}
-
-[tool.black]
+[tool.ruff]
 line-length = 120
+src = ["doc", "src", "tests"]
 
-[tool.isort]
-profile = "black"
-force_sort_within_sections = true
-line_length = 120
-default_section = "THIRDPARTY"
-src_paths = ["doc", "src", "tests"]
+[tool.ruff.lint]
+select = [
+    "C901",
+    "D",
+    "E",
+    "F",
+    "I",
+    "N",
+    "PTH",
+    "TD",
+    "W",
+]
+ignore = [
+    # Temporarily ignored while the existing codebase is brought into compliance.
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D106",
+    "D203",
+    "D205",
+    "D210",
+    "D213",
+    "D301",
+    "D400",
+    "D401",
+    "D404",
+    "D414",
+    "D419",
+    "N802",
+    "N803",
+    "N806",
+    "N813",
+    "N815",
+    "N816",
+    "N999",
+    "PTH100",
+    "PTH103",
+    "PTH104",
+    "PTH106",
+    "PTH107",
+    "PTH108",
+    "PTH110",
+    "PTH112",
+    "PTH113",
+    "PTH118",
+    "PTH119",
+    "PTH120",
+    "PTH122",
+    "PTH123",
+    "PTH201",
+    "PTH208",
+    "TD002",
+    "TD003",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["ansys", "pytwin"]
+
+[tool.ruff.format]
+line-ending = "auto"
+quote-style = "double"
+indent-style = "space"
 
 [tool.codespell]
 ignore-words = "doc/styles/config/vocabularies/ANSYS/accept.txt"
 
 [tool.coverage.run]
 parallel = true
-source = ["ansys.pytwin"]
+source = ["pytwin"]
 
 [tool.coverage.report]
 show_missing = true

@@ -71,34 +71,34 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: "Set up Python"
-        uses: ansys/actions/_setup-python@v11.1
+      - name: Setup Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
-          use-cache: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d # v10.0.0
+        with:
+          activate-environment: true
+          enable-cache: false
+          prune-cache: true
+          python-version: ${{ inputs.python-version }}
+
+      - name: Setup headless display
+        uses: pyvista/setup-headless-display-action@10e6efb97af3cd1523828f0e22c39f0e4567f3e4 # v5.2.0
 
       - name: "Copy source files for DPF server installation"
         shell: bash
         run: |
           cp -r ~ansys/Documents/devEnv/pyansys/pytwin/ansys_dpf_server_win_v2024.1.pre0/ ./
           
-      - name: "Create virtual environment and Install Python library"
+      - name: "Install documentation dependencies"
         run: |
-          python -m venv .venv --clear
-          .venv\Scripts\Activate.ps1
-          python -m pip install pip -U
-          python -m pip install poetry
+          uv sync --locked --extra graphics --group doc
 
-      - name: "Install documentation dependencies, including DPF server"
+      - name: "Install DPF server"
         run: |
-          .venv\Scripts\Activate.ps1
-          poetry install --extras graphics --with doc
-          cd ansys_dpf_server_win_v2024.1.pre0
-          pip install -e .
-          cd ..
-
-      - name: Setup headless display
-        uses: pyvista/setup-headless-display-action@10e6efb97af3cd1523828f0e22c39f0e4567f3e4 # v5.2.0
+          uv pip install --python .venv\Scripts\python.exe -e ./ansys_dpf_server_win_v2024.1.pre0
 
       - name: "Clean documentation build folder"
         run: |
