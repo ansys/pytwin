@@ -22,6 +22,8 @@ preloads
 Pythonic
 ROM
 ROMs
+Synopsys
+synopsys
 runtimes
 THIRDPARTY
 pytwin
