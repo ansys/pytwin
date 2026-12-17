@@ -160,7 +160,6 @@ jobs:
       - name: Run pytest
         uses: ansys/actions/tests-pytest@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
         with:
-          optional-dependencies-name: ""
           group-dependencies-name: "tests"
           optional-dependencies-name: "graphics"
           python-version: ${{ matrix.python-version }}
