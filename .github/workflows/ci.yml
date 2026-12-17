@@ -143,10 +143,10 @@ jobs:
     needs: build-wheelhouse
     runs-on: ${{ matrix.os }}
     strategy:
-       matrix:
-          #  os: [windows-latest, ubuntu-22.04]
-          os: [windows-latest]
-           python-version: ['3.12', '3.13', '3.14']
+      matrix:
+        #  os: [windows-latest, ubuntu-22.04]
+        os: [windows-latest]
+        python-version: ['3.12', '3.13', '3.14']
     steps:
       - name: Install Ubuntu dependencies for RomViewerSharedLib.so
         if: matrix.os == 'ubuntu-22.04'
