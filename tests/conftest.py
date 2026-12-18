@@ -44,7 +44,6 @@ def pytest_collection_modifyitems(config, items):
 # .coverage.<host>.<pid>.<rand> file; pytest-cov combines them at session end.
 # ---------------------------------------------------------------------------
 if sys.platform == "linux" and hasattr(os, "fork") and os.environ.get("COVERAGE_PROCESS_START"):
-
     import coverage as _coverage_module
 
     _real_fork = os.fork

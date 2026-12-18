@@ -184,7 +184,6 @@ def norm_vector_field(field: list):
 
 
 class TestTbRom:
-
     def test_instantiate_evaluation_tbrom1(self):
         """
         TEST_TB_ROM1

@@ -18,15 +18,17 @@ submit questions, report bugs, and request new features.
 
 Clone the repository
 --------------------
-To clone and install the latest PyTwin release in development
-mode, run this code:
+Install `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ and Python
+3.12, 3.13, or 3.14. Clone the repository and install PyTwin in editable mode
+with the locked test dependencies:
 
 .. code::
 
     git clone https://github.com/ansys/pytwin.git
     cd pytwin
-    pip install pip -U
-    pip install -e .
+    uv sync --locked --group tests --group quality --extra graphics
+
+Run ``uv lock`` after changing dependencies and commit the updated ``uv.lock``.
 
 
 Build documentation
@@ -36,51 +38,47 @@ repository, run this code:
 
 .. code:: 
 
-    pip install -r requirements/requirements_doc.txt
+    uv sync --locked --group doc --extra graphics
     cd doc
     make html
 
 
 After the build completes, the HTML documentation is located in the
-``_builds/html`` directory. You can load the ``index.html`` file in
+``doc/_build/html`` directory. You can load the ``index.html`` file in
 this directory into a web browser.
 
-You can clear all HTML files from the ``_builds/html`` directory with
-this command:
+You can clear the documentation build directory with ``make clean`` from
+the ``doc`` directory (or ``make.bat clean`` on Windows):
 
 .. code::
 
+    cd doc
     make clean
 
 
 Run unitary tests
 -----------------
-To launch ``pytwin`` unitary tests automatically to verify that code modifications
-do not break existing logic, install the `pytest <https://pypi.org/project/pytest/>`_
-package into your Python environment. Then, from the root directory, run this code:
+To run the tests from the root directory using the locked dependencies:
 
 .. code::
 
-    pytest --cov=pytwin --cov-report=term --cov-report=xml:.cov/coverage.xml --cov-report=html:.cov/html tests -vv
+    uv run --locked --group tests --extra graphics pytest --cov=pytwin --cov-report=term --cov-report=xml:.cov/coverage.xml --cov-report=html:.cov/html tests -vv
 
 
 Adhere to code style
 --------------------
 PyTwin is compliant with the `PyAnsys code style
 <https://dev.docs.pyansys.com/coding-style/index.html>`_. It uses the tool
-`pre-commit <https://pre-commit.com/>`_ to check the code style. You can
-install and activate this tool with this code:
+`pre-commit <https://pre-commit.com/>`_ to check the code style. Install the
+quality dependencies and activate the Git hooks with this command:
 
 .. code:: bash
 
-   python -m pip install pre-commit
-   pre-commit install
+    uv run --locked --group quality pre-commit install
 
-
-Or, you can directly execute `pre-commit <https://pre-commit.com/>`_ with
-this command:
+To run all checks manually, use:
 
 .. code:: bash
 
-    pre-commit run --all-files --show-diff-on-failure
+    uv run --locked --group quality pre-commit run --all-files --show-diff-on-failure
 
