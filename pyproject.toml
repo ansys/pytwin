@@ -42,7 +42,7 @@ tests = [
     "pytest-forked>=1.6",
 ]
 doc = [
-    "ansys-fluent-core>=0.30,<0.45",
+    "ansys-fluent-core>=0.45.1,<0.46",
     "ansys-dpf-core>=0.13,<0.17",
     "ansys-fluent-visualization>=0.29",
     "ansys-mapdl-core[graphics]>=0.74.1,<0.75.0",
