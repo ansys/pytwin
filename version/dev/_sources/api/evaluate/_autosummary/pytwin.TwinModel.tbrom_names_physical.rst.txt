@@ -1,0 +1,6 @@
+tbrom\_names\_physical
+======================
+
+.. currentmodule:: pytwin
+
+.. autoproperty:: TwinModel.tbrom_names_physical
