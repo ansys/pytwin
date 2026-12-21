@@ -2867,7 +2867,7 @@ doc = [
     { name = "ansys-dpf-core", specifier = ">=0.13,<0.17" },
     { name = "ansys-fluent-core", specifier = ">=0.30,<0.45" },
     { name = "ansys-fluent-visualization", specifier = ">=0.29" },
-    { name = "ansys-mapdl-core", extras = ["graphics"], specifier = ">=0.68.5,<0.75.0" },
+    { name = "ansys-mapdl-core", extras = ["graphics"], specifier = ">=0.74.1,<0.75.0" },
     { name = "ansys-sphinx-theme", specifier = ">=1.0.0,<1.13" },
     { name = "ipywidgets", specifier = "==8.1.9" },
     { name = "jupyter-sphinx", specifier = ">=0.5.3,<0.6.0" },
