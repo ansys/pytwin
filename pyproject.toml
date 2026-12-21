@@ -33,7 +33,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-graphics = ["pyvista>=0.38.6"]
+graphics = ["pyvista>=0.49.3"]
 
 [dependency-groups]
 tests = [
