@@ -39,7 +39,6 @@ def almost_collinear_unit_vectors(vectors: np.ndarray, reference: np.ndarray, rt
 
 
 class TestPostprocessing:
-
     def test_stress_strain_scalar_output(self):
 
         # Reference inputs from Ansys Mechanical

@@ -1,20 +1,13 @@
 exclude: "pytwin/twin_runtime/licensingclient/language/"
 repos:
 
-- repo: https://github.com/psf/black-pre-commit-mirror
-  rev: a5439e9af2ff9371297bb1a76a01b8ad17989b88  # frozen: 26.10.1
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
   hooks:
-  - id: black
-
-- repo: https://github.com/pycqa/isort
-  rev: eb62da318ea543b82340f3d0a52bc0509c7e626e  # frozen: 10.0.0b3
-  hooks:
-  - id: isort
-
-- repo: https://github.com/PyCQA/flake8
-  rev: 960c1d286190804104f7255b97da034446fdaac3  # frozen: 7.5.0
-  hooks:
-  - id: flake8
+    - id: ruff-check
+      name: Ruff linting check
+    - id: ruff-format
+      name: Ruff formatting check
 
 - repo: https://github.com/codespell-project/codespell
   rev: 57b21406f092110c18776e39b0bda50d37c945c8  # frozen: v2.4.3

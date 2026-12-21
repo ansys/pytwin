@@ -63,7 +63,7 @@ and its sections:
 
 Installation
 ------------
-The ``pytwin`` package supports Python 3.10 through Python 3.13 on Windows and Linux.
+The ``pytwin`` package supports Python 3.12 through Python 3.14 on Windows and Linux.
 
 Install the latest release from `PyPI <https://pypi.org/project/pytwin/>`_ with this
 command:
@@ -73,15 +73,15 @@ command:
     pip install pytwin
 
 
-If you plan on doing local *development* of PyTwin with Git, install
-the latest release with this code:
+For local *development*, install `uv <https://docs.astral.sh/uv/getting-started/installation/>`_,
+then clone the repository and synchronize the locked test dependencies:
 
 .. code:: console
 
     git clone https://github.com/ansys/pytwin.git
     cd pytwin
-    pip install pip -U
-    pip install -e .
+   uv sync --locked --group tests --extra graphics
+   uv run --locked --group tests --extra graphics pytest
 
 
 Dependencies

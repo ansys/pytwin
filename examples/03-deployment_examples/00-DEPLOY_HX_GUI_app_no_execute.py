@@ -125,7 +125,7 @@ def convert_cfd_file_to_mesh(mesh_file: Path, named_selections: list[str]) -> No
     try:
         import ansys.dpf.core as dpf
     except ImportError as e:
-        raise RuntimeError("Optional dependency missing: ansys.dpf.core. " "Install to enable mesh conversion.") from e
+        raise RuntimeError("Optional dependency missing: ansys.dpf.core. Install to enable mesh conversion.") from e
 
     cfd_file = download_file("HX_CFD.cas.h5", "other_files", force_download=True)
 

@@ -92,7 +92,7 @@ class ThirdPartyImportReached(BaseException):
 def check_import(name, *args, **kwargs):
     if name.split('.')[0] in ('tqdm', 'numpy', 'pandas'):
         load_library.assert_called_once_with(
-            {str(PACKAGE_DIR / 'twin_runtime' / 'libstdc++.so.6')!r}, mode=ctypes.RTLD_GLOBAL
+            {str(PACKAGE_DIR / "twin_runtime" / "libstdc++.so.6")!r}, mode=ctypes.RTLD_GLOBAL
         )
         raise ThirdPartyImportReached()
     return original_import(name, *args, **kwargs)
