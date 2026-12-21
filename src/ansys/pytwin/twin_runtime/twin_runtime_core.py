@@ -20,7 +20,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-# flake8: noqa: E402
+# ruff: noqa: E402
 from ctypes import (
     POINTER,
     byref,
@@ -363,7 +363,7 @@ class TwinRuntime:
         elif file_path.suffix == ".tbrom":
             raise TwinRuntimeError("Cannot read encrypted modelDescription.xml from .tbrom models")
         else:
-            raise TwinRuntimeError("Unsupported file extension: " f"{file_path.suffix}")
+            raise TwinRuntimeError(f"Unsupported file extension: {file_path.suffix}")
         return fmi_types
 
     @staticmethod
@@ -401,9 +401,9 @@ class TwinRuntime:
         elif file_path.suffix == ".xml":
             model_name = _parse_xml(str(file_path))
         elif file_path.suffix in [".tbrom", ".twin"]:
-            raise TwinRuntimeError("Cannot read encrypted description XML files " "from .tbrom or .twin models")
+            raise TwinRuntimeError("Cannot read encrypted description XML files from .tbrom or .twin models")
         else:
-            raise TwinRuntimeError("Unsupported file extension: " f"{file_path.suffix}")
+            raise TwinRuntimeError(f"Unsupported file extension: {file_path.suffix}")
         return model_name
 
     @staticmethod
@@ -439,9 +439,9 @@ class TwinRuntime:
         elif file_path.suffix == ".xml":
             model_fmi_version = _parse_xml(str(file_path))
         elif file_path.suffix in [".tbrom", ".twin"]:
-            raise TwinRuntimeError("Cannot read encrypted description XML files " "from .tbrom or .twin models")
+            raise TwinRuntimeError("Cannot read encrypted description XML files from .tbrom or .twin models")
         else:
-            raise TwinRuntimeError("Unsupported file extension: " f"{file_path.suffix}")
+            raise TwinRuntimeError(f"Unsupported file extension: {file_path.suffix}")
         return model_fmi_version
 
     @staticmethod
@@ -630,7 +630,7 @@ class TwinRuntime:
             TWIN model's variable name.
         """
         if prop_status == 4:
-            message = f"The method {method_name.encode()}" f"with the variable {var} " "caused an error!\n"
+            message = f"The method {method_name.encode()}with the variable {var} caused an error!\n"
             message += "TwinRuntime error message :" + twin_runtime.twin_get_status_string()
             raise PropertyError(message, twin_runtime, prop_status)
 
@@ -644,7 +644,7 @@ class TwinRuntime:
             raise PropertyInvalidError(message, twin_runtime, prop_status)
 
         elif prop_status == 2:
-            message = f"The method {method_name.encode()} " f"with the variable {var} is not applicable!\n"
+            message = f"The method {method_name.encode()} with the variable {var} is not applicable!\n"
             message += "TwinRuntime error message :" + twin_runtime.twin_get_status_string()
             raise PropertyNotApplicableError(message, twin_runtime, prop_status)
 
@@ -1156,7 +1156,7 @@ class TwinRuntime:
         created before using other function calls.
         """
         if not self._is_model_opened:
-            print("[Warning]: twin_close() will not execute since model is not" "loaded. Maybe it was already closed?")
+            print("[Warning]: twin_close() will not execute since model is notloaded. Maybe it was already closed?")
             return
         self._TwinClose(self._modelPointer)
         self._is_model_opened = False
@@ -1194,7 +1194,7 @@ class TwinRuntime:
             Number of expected number of deployments for the TWIN model.
         """
         if self._is_model_opened is False:
-            raise TwinRuntimeError("The model has to be opened before returning " "the number of deployments!")
+            raise TwinRuntimeError("The model has to be opened before returning the number of deployments!")
         c_number_deployments = c_size_t(0)
         self.twin_status = self._TwinGetNumberOfDeployments(self._modelPointer, byref(c_number_deployments))
         self.evaluate_twin_status(self.twin_status, self, "twin_get_number_of_deployments")
@@ -1225,7 +1225,7 @@ class TwinRuntime:
             Number of parameters of the TWIN model
         """
         if self._is_model_opened is False:
-            raise TwinRuntimeError("Model must be opened before returning " "the number of parameters!")
+            raise TwinRuntimeError("Model must be opened before returning the number of parameters!")
 
         if self._number_parameters is None:
             c_number_params = c_size_t(0)
@@ -1246,7 +1246,7 @@ class TwinRuntime:
             Number of inputs of the TWIN model
         """
         if self._is_model_opened is False:
-            raise TwinRuntimeError("Model must be opened before returning " "the number of inputs!")
+            raise TwinRuntimeError("Model must be opened before returning the number of inputs!")
 
         if self._number_inputs is None:
             c_number_inputs = c_size_t(0)
@@ -1267,7 +1267,7 @@ class TwinRuntime:
             Number of outputs of the TWIN model
         """
         if self._is_model_opened is False:
-            raise TwinRuntimeError("Model must be opened before returning " "the number of outputs!")
+            raise TwinRuntimeError("Model must be opened before returning the number of outputs!")
 
         if self._number_outputs is None:
             c_number_outputs = c_size_t(0)
@@ -1300,7 +1300,7 @@ class TwinRuntime:
             Number of outputs of the TWIN model
         """
         if self._is_model_opened is False:
-            raise TwinRuntimeError("Model must be opened before returning " "the number of variables!")
+            raise TwinRuntimeError("Model must be opened before returning the number of variables!")
 
         c_number_vars = c_size_t(0)
         self._twin_status = self._TwinGetNumVars(
@@ -1759,9 +1759,7 @@ class TwinRuntime:
         try:
             self._twin_status = self._TwinInitialize(self._modelPointer)
         except OSError:
-            message = (
-                "Error while initializing the model. " "This model may need start values or has other dependencies."
-            )
+            message = "Error while initializing the model. This model may need start values or has other dependencies."
             raise TwinRuntimeError(message)
 
         self.evaluate_twin_status(self._twin_status, self, "twin_initialize")
@@ -2641,7 +2639,7 @@ class TwinRuntime:
             evaluated, default value is numpy.inf.
         """
 
-        print("------------------------------------- Model Info" " -------------------------------------")
+        print("------------------------------------- Model Info -------------------------------------")
         print("Twin Runtime Version: {}".format(self.twin_get_api_version()))
         print("Model Name: {}".format(self._model_name.decode()))
         print("Number of outputs: {}".format(self._number_outputs))

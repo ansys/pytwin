@@ -98,15 +98,15 @@ For PyTwin workflows evaluating and post processing field results from TBROM inc
 
    pip install pytwin[graphics]
 
-If you plan on doing local *development* of PyTwin with Git, install
-the latest release with this code:
+For local *development* of PyTwin, install
+`uv <https://docs.astral.sh/uv/getting-started/installation/>`_, then clone the
+repository and install the locked test dependencies:
 
 .. code::
 
    git clone https://github.com/ansys/pytwin.git
    cd pytwin
-   pip install pip -U
-   pip install -e .
+   uv sync --locked --group tests --extra graphics
 
 
 Any changes that you make locally are reflected in your setup after you restart

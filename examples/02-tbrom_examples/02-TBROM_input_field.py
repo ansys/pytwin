@@ -152,7 +152,7 @@ def plot_result_comparison(results: pd.DataFrame):
 
     results.plot(x=x_ind, y=y0_ind, ax=axes0, ls="dashed", label="{}".format("Maximum Deformation (Twin output)"))
     results.plot(
-        x=x_ind, y=y1_ind, ax=axes0, ls="-.", label="{}".format("Maximum Deformation (output field " "reconstruction)")
+        x=x_ind, y=y1_ind, ax=axes0, ls="-.", label="{}".format("Maximum Deformation (output field reconstruction)")
     )
     results.plot(
         x=x_ind,

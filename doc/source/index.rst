@@ -67,7 +67,7 @@ License
 PyTwin is licensed under the MIT license.
 
 PyTwin makes no commercial claim over Ansys whatsoever. This library
-extends the functionality of Ansys Twin Builder and Ansys TwinAI by adding
+extends the capability of Ansys Twin Builder and Ansys TwinAI by adding
 a Pythonic interface to twin runtimes without changing the
 core behavior or license of the original software. The interactive
 control of twin runtimes through PyTwin may require a license of
