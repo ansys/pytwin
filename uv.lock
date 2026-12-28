@@ -2436,7 +2436,7 @@ wheels = [
 
 [[package]]
 name = "pyaedt"
-version = "1.11.0"
+version = "1.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansys-tools-common" },
@@ -2451,9 +2451,9 @@ dependencies = [
     { name = "tomli-w" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b4/92/f3fe124181094bb0d92a1ab813b0110355f9395496f5c2bedd9ce21f47a3/pyaedt-1.11.0.tar.gz", hash = "sha256:a4b66fe3b1a224bd56abfdb0c813f09037042dcdadd4cd16e8d77830be49f212", size = 31068900, upload-time = "2026-11-27T14:16:44.656Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/25/eb2c3cb688b8bc5922e9fdbbdac4c23e74bed57bd775149daf3bf74a4dd8/pyaedt-1.12.0.tar.gz", hash = "sha256:19bf40d3f54dbb29b0638d8bdcf749721e5d73357878df85d5ff3479b2d90d1b", size = 31099358, upload-time = "2026-12-18T06:38:57.345Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6e/09/fa493d9137581970c0408b42c53e8718e124282ae2213fb7203a6a22149a/pyaedt-1.11.0-py3-none-any.whl", hash = "sha256:10026d7861e19d6328bbe1ad402d6736e45d0f2c992794d3e37f977f5b5f6a72", size = 11216219, upload-time = "2026-11-27T14:16:41.254Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/eb/ecfd87ed31836e8169d0cbeba830fa97077491ee7f86c17765191e662f82/pyaedt-1.12.0-py3-none-any.whl", hash = "sha256:c5a784c238faaab2dc6b49985f1277bcd0b491e7423f774b270c43a35e89f27e", size = 11243949, upload-time = "2026-12-18T06:38:53.979Z" },
 ]
 
 [[package]]
@@ -2875,7 +2875,7 @@ doc = [
     { name = "matplotlib", specifier = ">=3.7.1,<4.0.0" },
     { name = "numpydoc", specifier = ">=1.6.0" },
     { name = "protobuf", specifier = ">=5.26.0" },
-    { name = "pyaedt", specifier = ">=1.11.0,<1.12" },
+    { name = "pyaedt", specifier = ">=1.12.0,<1.13" },
     { name = "pyside6", specifier = ">=6.12.1,<7.0.0" },
     { name = "pyvistaqt", specifier = ">=0.11.4,<0.15.0" },
     { name = "sphinx", specifier = ">=7.0.1,<9.0.0" },
