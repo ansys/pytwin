@@ -28,7 +28,7 @@ dependencies = [
     "numpy>=1.17,<2.6; python_version < '3.14'",
     "numpy>=2.3.0; python_version >= '3.14'",
     "pandas>=1.3.2",
-    "tqdm>=4.45.0",
+    "tqdm>=4.70.2",
     "pywin32>=304; platform_system == 'Windows'",
 ]
 
