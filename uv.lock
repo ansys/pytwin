@@ -290,7 +290,7 @@ wheels = [
 
 [[package]]
 name = "ansys-fluent-core"
-version = "0.44.0"
+version = "0.45.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansys-api-fluent" },
@@ -311,9 +311,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/75/1c/f890a85f322ade04583e9c8ba83a80dd8467236fc94494e2716d32c02a74/ansys_fluent_core-0.44.0.tar.gz", hash = "sha256:ccd3eb9bb602df3bb06b78853d6feb59451814ac5ea1ab8b12000cf957d6fb09", size = 6563475, upload-time = "2026-11-11T12:47:05.243Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/47/2a23cce5190b69a59703ab7bcb9619fa205560e099fd890338d998d9d955/ansys_fluent_core-0.45.1.tar.gz", hash = "sha256:a1ba69dacfa421840342d31e579a10af7121884b46d48b4373286496b93d0439", size = 7952998, upload-time = "2026-12-08T05:28:24.273Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/48/de/83960442249a643c6ed1235353581ea9c6b530379344d3329064fbf4c9eb/ansys_fluent_core-0.44.0-py3-none-any.whl", hash = "sha256:895229990ebb49c6fab87bce71b5bfdee9001e909c171ee45f8933744e747e42", size = 6881694, upload-time = "2026-11-11T12:47:02.95Z" },
+    { url = "https://files.pythonhosted.org/packages/77/b3/e76877100946b9e45fa5dae275beccb2c222f960a9c89ce159c08a6a8f0e/ansys_fluent_core-0.45.1-py3-none-any.whl", hash = "sha256:35ada273a6cdfd6e54e54cecba3330fe89a7c91b19674e1d7b91407d7bb203a5", size = 8309084, upload-time = "2026-12-08T05:28:22.063Z" },
 ]
 
 [[package]]
@@ -2865,7 +2865,7 @@ provides-extras = ["graphics"]
 [package.metadata.requires-dev]
 doc = [
     { name = "ansys-dpf-core", specifier = ">=0.13,<0.17" },
-    { name = "ansys-fluent-core", specifier = ">=0.30,<0.45" },
+    { name = "ansys-fluent-core", specifier = ">=0.45.1,<0.46" },
     { name = "ansys-fluent-visualization", specifier = ">=0.29" },
     { name = "ansys-mapdl-core", extras = ["graphics"], specifier = ">=0.74.1,<0.75.0" },
     { name = "ansys-sphinx-theme", specifier = ">=1.0.0,<1.13" },
